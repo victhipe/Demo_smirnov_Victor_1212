@@ -4,6 +4,8 @@ const jwt = require("jsonwebtoken")
 const cors = require("cors")
 const bcrypt = require("bcrypt");
 const { default: Users } = require("./Users");
+const { default: Reservations } = require("./Reservations");
+const { default: Reviews } = require("./Reviews");
 
 const app = express();
 app.use(cors());
@@ -20,6 +22,79 @@ app.post("/register", async(req,res)=>{
         const newuser = new Users({login,password:hashPass,email,fullname,phone})
         await newuser.save();
         res.status(200).json({message:"Пользователь создан"})
+    }catch(e){
+        console.log(e)
+    }
+})
+app.post('/reservation/:userid', async(req,res)=>{
+    try{
+        const {typeCar , classCar , dateTimeReservation , methodPay , deliveryCar} = req.body;
+        const id = req.params.userid;
+        const newReservation = new Reservations( {typeCar , classCar , dateTimeReservation , methodPay , deliveryCar,user:id})
+       
+        await newReservation.save();
+     res.status(200).json({message:"Вы отправили заявку"})
+    }catch(e){
+        console.log(e)
+    }
+})
+app.get("/reservationuser/:userid", async(req,res)=>{
+    try{
+        const userid = req.params.userid;
+        const reservationForUser = await Reservations.find({user:userid})
+        res.status(200).json(reservationForUser)
+
+    }catch(e){
+        console.log(e)
+    }
+})
+app.get('/reservationsforadmin', async(req,res)=>{
+    try{
+ const reservationsForAdmin = await Reservations.find().populate("user","-password")
+        res.status(200).json(reservationsForAdmin)
+
+    }catch(e){
+        console.log(e)
+    }
+})
+app.put('/statusChange/:id', async(req,res)=>{
+    try{
+        const id = req.params.id;
+        const {status} = req.body;
+        await Reservations.findByIdAndUpdate(id,{status},{runValidators:true,new:true})
+        res.status(200).json({message:"Статус сменён!"})
+    }catch(e){
+        console.log(e)
+    }
+})
+
+app.post('/review/:id',async(req,res)=>{
+    try{
+        const id = req.params.id;
+        const {review,userid} = req.body;
+        await Reservations.findByIdAndUpdate(id,{checkReview:false},{runValidators:true, new:true})
+        const newReview = new Reviews({review,user:userid})
+        await newReview.save();
+        res.status(200).json({message:'Вы отправили отзыв '})
+    }catch(e){
+        console.log(e)
+    }
+})
+app.get('/reviewsforadmin', async(req,res)=>{
+    try{
+ const reviewsForAdmin = await Reviews.find().populate("user","-password")
+        res.status(200).json(reviewsForAdmin)
+
+    }catch(e){
+        console.log(e)
+    }
+})
+app.get("/reviewsuser/:userid", async(req,res)=>{
+    try{
+        const userid = req.params.userid;
+        const reviewForUser = await Reviews.find({user:userid})
+        res.status(200).json(reviewForUser)
+
     }catch(e){
         console.log(e)
     }

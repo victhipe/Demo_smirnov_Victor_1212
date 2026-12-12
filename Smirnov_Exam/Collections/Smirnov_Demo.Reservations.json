@@ -1,0 +1,36 @@
+[{
+  "_id": {
+    "$oid": "6b1d0ff7f3320ce64fc6abba"
+  },
+  "user": {
+    "$oid": "6b1cf7b7faef45e988611a7e"
+  },
+  "typeCar": "Эконом",
+  "classCar": "Минивэн",
+  "dateTimeReservation": {
+    "$date": "2026-12-31T09:12:00.000Z"
+  },
+  "methodPay": "СБП оплата",
+  "status": "Завершено",
+  "checkReview": false,
+  "deliveryCar": "Cамовывоз из пункта выдачи",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b1d143ce7aa1def8cb22e9b"
+  },
+  "user": {
+    "$oid": "6b1cf7b7faef45e988611a7e"
+  },
+  "typeCar": "Комфорт",
+  "classCar": "Хэтчбек",
+  "dateTimeReservation": {
+    "$date": "2026-12-23T09:30:00.000Z"
+  },
+  "methodPay": "СБП оплата",
+  "status": "Новая",
+  "checkReview": true,
+  "deliveryCar": "Cамовывоз из пункта выдачи",
+  "__v": 0
+}]
