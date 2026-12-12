@@ -1,0 +1,24 @@
+[{
+  "_id": {
+    "$oid": "6b1cf6f9faef45e988611a7d"
+  },
+  "login": "Auto2027",
+  "email": "AdminAdmin@ya.ru",
+  "phone": "8(999)-999-99-99",
+  "fullname": "Админ Админ Админович",
+  "password": "$2b$10$l3DFTb6mWIw3wYpJ/kEsHOq773tFvK6J0q58ZE3FAXxFluCEOOmCS",
+  "role": "user",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b1cf7b7faef45e988611a7e"
+  },
+  "login": "Marina32",
+  "email": "Marina@ya.ru",
+  "phone": "8(222)-222-22-22",
+  "fullname": "Марина Ларисовна Викторовна",
+  "password": "$2b$10$9mHvZ9Z74JdYL0jtC2hPmeJAA.BJXjdcLcgpWRQQ238JbAW.8ScKW",
+  "role": "user",
+  "__v": 0
+}]
